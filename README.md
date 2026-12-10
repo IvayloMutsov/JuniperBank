@@ -2,7 +2,7 @@
 
 <img src="src/Juniper.Mvc/wwwroot/images/logo.svg" alt="Juniper Bank" width="320">
 
-### Dark, calm banking where everyone sees only what they need.
+### "Your money, rooted in trust."
 
 ![.NET](https://img.shields.io/badge/.NET-8-13271D?style=for-the-badge&logo=dotnet&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-API%20%2B%20MVC-1F7A52?style=for-the-badge&logo=csharp&logoColor=white)
