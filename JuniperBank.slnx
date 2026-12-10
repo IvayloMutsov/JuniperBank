@@ -1,1 +1,3 @@
-<Solution />
+<Solution>
+  <Project Path="JuniperBank.MVC/JuniperBank.MVC.csproj" />
+</Solution>
