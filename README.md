@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Juniper.Mvc/wwwroot/images/logo.svg" alt="Juniper Bank" width="320">
+<img src="JuniperBank.Mvc/wwwroot/images/logo.svg" alt="Juniper Bank" width="320">
 
 ### "Your money, rooted in trust."
 

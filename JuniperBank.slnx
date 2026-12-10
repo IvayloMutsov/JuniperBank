@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="docs/private/LEARNING_NOTES.md" />
+  </Folder>
   <Project Path="JuniperBank.API/JuniperBank.API.csproj" Id="483ce3b6-32bf-4181-a59f-716e67f6ccd0" />
   <Project Path="JuniperBank.Core/JuniperBank.Core.csproj" Id="61ba3f81-5422-48e8-a228-26c16860d403" />
   <Project Path="JuniperBank.MVC/JuniperBank.MVC.csproj" />
