@@ -8,6 +8,7 @@ namespace JuniperBank.Core.Dtos
 {
     public class BankUser : IdentityUser<Guid>
     {
+        public string? ProfileImageUrl { get; set; }
         public DateTime DateCreated { get; set; } = DateTime.UtcNow;
         public DateTime DateLastUpdated { get; set; } = DateTime.UtcNow;
 

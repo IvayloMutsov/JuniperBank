@@ -6,7 +6,7 @@ using System.Text;
 
 namespace JuniperBank.Core.Dtos
 {
-    public class BaseEntity
+    public abstract class BaseEntity
     {
         [Key,Required]
         public Guid Id { get; } = Guid.NewGuid();

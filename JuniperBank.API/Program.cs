@@ -1,9 +1,13 @@
 
 using JuniperBank.API.Data;
 using JuniperBank.Core;
+using JuniperBank.Core.Contracts;
 using JuniperBank.Core.Dtos;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 namespace JuniperBank.API
 {
@@ -13,12 +17,13 @@ namespace JuniperBank.API
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+            //Register DbContext with SQL Server
             builder.Services.AddDbContext<BankDbContext>(options => options.UseSqlServer(
                 builder.Configuration.GetConnectionString("DefaultConnection")));
 
             builder.Services.AddIdentity<BankUser, IdentityRole<Guid>>()
                 .AddEntityFrameworkStores<BankDbContext>().AddDefaultTokenProviders();
+
             //Register Configuration for accounts
             builder.Services.Configure<IdentityOptions>(options =>
             {
@@ -27,6 +32,37 @@ namespace JuniperBank.API
                 options.User.AllowedUserNameCharacters =
                     "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_";
             });
+
+            // Register JwtSettings
+            var jwtKey = builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT key is missing.");
+
+            builder.Services
+                .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+                .AddJwtBearer(options =>
+                {
+                    options.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateIssuer = true,
+                        ValidateAudience = true,
+                        ValidateLifetime = true,
+                        ValidateIssuerSigningKey = true,
+
+                        ValidIssuer = builder.Configuration["Jwt:Issuer"],
+                        ValidAudience = builder.Configuration["Jwt:Audience"],
+
+                        IssuerSigningKey = new SymmetricSecurityKey(
+                            Encoding.UTF8.GetBytes(jwtKey)
+                        ),
+
+                        ClockSkew = TimeSpan.Zero
+                    };
+                });
+
+            builder.Services.AddAuthorization();
+            //Register api Services
+            builder.Services.AddScoped<JwtService>();
+            builder.Services.AddScoped<IBankDbContext, BankDbContext>();
+
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
@@ -45,8 +81,8 @@ namespace JuniperBank.API
 
             app.UseHttpsRedirection();
 
+            app.UseAuthentication();
             app.UseAuthorization();
-
 
             app.MapControllers();
 

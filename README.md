@@ -102,11 +102,15 @@ Generate a key: `openssl rand -base64 32` or `[Convert]::ToBase64String((1..32 |
 ## 🗺️ Roadmap
 
 - [x] Project structure and theme
-- [ ] Identity, roles, JWT
-- [ ] Accounts and IBAN generation
+- [x] Defining dtos and user service interfaces
+- [x] JWT and role seeder setup
+- [ ] User services implementation
+- [ ] Bank card services and IBAN generation
 - [ ] Transactions and audit log
-- [ ] Encrypted fields
+- [ ] App front-end design
 - [ ] Teller and admin dashboards
+- [ ] Testing stage
+- [ ] Deployment
 
 ## 📄 License
 
