@@ -1,0 +1,19 @@
+﻿using Microsoft.AspNetCore.Identity;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Text;
+
+namespace JuniperBank.Core.Dtos
+{
+    public class BankUser : IdentityUser<Guid>
+    {
+        public DateTime DateCreated { get; set; } = DateTime.UtcNow;
+        public DateTime DateLastUpdated { get; set; } = DateTime.UtcNow;
+
+        [DefaultValue(false)]
+        public bool IsDeleted { get; set; }
+
+        public DateTime? DateDeleted { get; set; }
+    }
+}

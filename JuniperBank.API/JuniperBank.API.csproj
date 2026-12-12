@@ -25,4 +25,8 @@
     <Folder Include="Controllers\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\JuniperBank.Core\JuniperBank.Core.csproj" />
+  </ItemGroup>
+
 </Project>
