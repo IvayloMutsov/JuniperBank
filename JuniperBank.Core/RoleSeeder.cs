@@ -18,7 +18,15 @@ namespace JuniperBank.Core
             {
                 if (!await roleManager.RoleExistsAsync(role))
                 {
-                    await roleManager.CreateAsync(new IdentityRole<Guid>(role));
+                    var result = await roleManager.CreateAsync(
+                        new IdentityRole<Guid>(role));
+
+                    if (!result.Succeeded)
+                    {
+                        throw new InvalidOperationException(
+                            $"Failed to create role '{role}': " +
+                            string.Join(", ", result.Errors.Select(e => e.Description)));
+                    }
                 }
             }
         }

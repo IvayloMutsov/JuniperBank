@@ -22,8 +22,11 @@ public class ImageService : IImageService
     private const long MaxBytes = 2 * 1024 * 1024; // 2 MB
     private static readonly Dictionary<string, string> AllowedTypes = new()
     {
-        [".jpg"] = "image/jpeg", [".jpeg"] = "image/jpeg",
-        [".png"] = "image/png",  [".webp"] = "image/webp"
+        [".jpg"] = "image/jpeg",
+        [".jpeg"] = "image/jpeg",
+        [".png"] = "image/png",
+        [".webp"] = "image/webp",
+        [".svg"] = "image/svg+xml"
     };
 
     private readonly string _publicRoot;   // MVC wwwroot/uploads
@@ -39,7 +42,8 @@ public class ImageService : IImageService
 
     public async Task<string> SaveAsync(IFormFile file, ImageCategory category, CancellationToken ct = default)
     {
-        if (file is null || file.Length == 0) throw new InvalidOperationException("No file uploaded.");
+        if (file is null) return "/images/default-avatar.svg";
+        if (file.Length == 0) throw new InvalidOperationException("No file uploaded.");
         if (file.Length > MaxBytes) throw new InvalidOperationException("Image is larger than 2 MB.");
 
         var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
@@ -89,9 +93,21 @@ public class ImageService : IImageService
 
     private static bool HasValidSignature(byte[] h, string ext) => ext switch
     {
-        ".jpg" or ".jpeg" => h[0] == 0xFF && h[1] == 0xD8 && h[2] == 0xFF,
-        ".png"  => h[0] == 0x89 && h[1] == 0x50 && h[2] == 0x4E && h[3] == 0x47,
-        ".webp" => h[0] == 'R' && h[1] == 'I' && h[2] == 'F' && h[3] == 'F' && h[8] == 'W' && h[9] == 'E' && h[10] == 'B' && h[11] == 'P',
+        ".jpg" or ".jpeg" =>
+            h[0] == 0xFF && h[1] == 0xD8 && h[2] == 0xFF,
+
+        ".png" =>
+            h[0] == 0x89 && h[1] == 0x50 &&
+            h[2] == 0x4E && h[3] == 0x47,
+
+        ".webp" =>
+            h[0] == 'R' && h[1] == 'I' &&
+            h[2] == 'F' && h[3] == 'F' &&
+            h[8] == 'W' && h[9] == 'E' &&
+            h[10] == 'B' && h[11] == 'P',
+
+        ".svg" => false,
+
         _ => false
     };
 }

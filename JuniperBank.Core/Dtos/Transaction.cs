@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 
@@ -17,5 +18,8 @@ namespace JuniperBank.Core.Dtos
 
         [Required]
         public BankCard Receiver { get; set; }
+
+        [Required,DefaultValue(false)]
+        public bool IsSuccessful { get; set; }
     }
 }
