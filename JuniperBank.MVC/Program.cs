@@ -1,3 +1,5 @@
+using JuniperBank.Mvc.ImageService;
+
 namespace JuniperBank.MVC
 {
     public class Program
@@ -8,6 +10,7 @@ namespace JuniperBank.MVC
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<ImageService>();
 
             var app = builder.Build();
 
@@ -22,6 +25,7 @@ namespace JuniperBank.MVC
             app.UseHttpsRedirection();
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();
