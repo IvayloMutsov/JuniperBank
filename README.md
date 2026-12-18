@@ -4,7 +4,7 @@
 
 ### "Your money, rooted in trust."
 
-![.NET](https://img.shields.io/badge/.NET-8-13271D?style=for-the-badge&logo=dotnet&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-10-13271D?style=for-the-badge&logo=dotnet&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-API%20%2B%20MVC-1F7A52?style=for-the-badge&logo=csharp&logoColor=white)
 ![Auth](https://img.shields.io/badge/Auth-ASP.NET%20Identity%20%2B%20JWT-3DDC97?style=for-the-badge)
 ![Encryption](https://img.shields.io/badge/Data-AES--256--GCM-D9B45B?style=for-the-badge)
@@ -68,29 +68,6 @@ flowchart LR
 | Gold | `#D9B45B` | Balances, avatar ring |
 
 Fonts: **Fraunces** (headings) and **DM Sans** (body). The theme is dark-only (`color-scheme: dark`).
-
-## 🚀 Getting started
-
-```bash
-git clone https://github.com/<you>/juniper.git
-cd juniper
-
-# 1. Secrets live in user-secrets, never in git
-cd src/Juniper.Api
-dotnet user-secrets init
-dotnet user-secrets set "ConnectionStrings:Default" "<your connection string>"
-dotnet user-secrets set "Jwt:Key" "<at least 32 random characters>"
-dotnet user-secrets set "Crypto:MasterKey" "<base64 of 32 random bytes>"
-
-# 2. Create the database
-dotnet ef database update
-
-# 3. Run both projects
-dotnet run --project src/Juniper.Api
-dotnet run --project src/Juniper.Mvc
-```
-
-Generate a key: `openssl rand -base64 32` or `[Convert]::ToBase64String((1..32 | % {Get-Random -Max 256}))` in PowerShell (use `RandomNumberGenerator` in real code).
 
 ## 🔒 Security notes
 
