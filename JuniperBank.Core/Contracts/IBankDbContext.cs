@@ -14,6 +14,6 @@ namespace JuniperBank.Core.Contracts
 
         public DbSet<Transaction> Transactions { get; set; }
 
-        public Task<int> SaveChangesAsync(CancellationToken cancellationToken);
+        public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
     }
 }

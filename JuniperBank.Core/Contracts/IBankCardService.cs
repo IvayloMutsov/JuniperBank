@@ -7,7 +7,7 @@ namespace JuniperBank.Core.Contracts
 {
     public interface IBankCardService
     {
-        Task UpdateCrdDetailsAsync(Guid cardId, string cardHolderName, DateOnly expirationDate, short cvv);
+        Task<BankCard> CreateCardAsync(Guid userId);
 
         Task<BankCard> GetCardByIdAsync(Guid cardId);
 
@@ -19,6 +19,6 @@ namespace JuniperBank.Core.Contracts
 
         Task<string> GenerateIbanAsync();
 
-        Task<short> GenerateCvvAsync();
+        Task<string> GenerateCvvAsync();
     }
 }

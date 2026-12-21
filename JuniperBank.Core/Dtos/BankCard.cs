@@ -11,7 +11,7 @@ namespace JuniperBank.Core.Dtos
         [Required]
         public Guid UserId { get; set; }
 
-        [Required]
+        [Required, StringLength(22)]
         public string Iban { get; set; }
 
         [Required, StringLength(16)]
@@ -23,8 +23,8 @@ namespace JuniperBank.Core.Dtos
         [Required]
         public DateOnly ExpirationDate { get; set; }
 
-        [Required]
-        public short CVV { get; set; }
+        [Required, StringLength(3)]
+        public string CVV { get; set; }
 
         [DefaultValue(0)]
         public double Balance { get; set; }
