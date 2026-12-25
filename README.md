@@ -82,7 +82,7 @@ Fonts: **Fraunces** (headings) and **DM Sans** (body). The theme is dark-only (`
 - [x] Defining dtos and user service interfaces
 - [x] JWT and role seeder setup
 - [x] User services implementation
-- [ ] Bank card services and IBAN generation
+- [x] Bank card services and IBAN generation
 - [ ] Transactions and audit log
 - [ ] App front-end design and functionality
 - [ ] Teller and admin dashboards

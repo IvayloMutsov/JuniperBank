@@ -39,7 +39,7 @@ namespace JuniperBank.Core.ApiServices
                 Balance = 0.0,
                 CardHolderName = $"{user.FirstName} {user.LastName}"
             };
-            _context.BankCards.Add(newCard);
+            await _context.BankCards.AddAsync(newCard);
             await _context.SaveChangesAsync();
             return newCard;
         }

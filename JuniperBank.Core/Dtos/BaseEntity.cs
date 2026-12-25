@@ -9,7 +9,7 @@ namespace JuniperBank.Core.Dtos
     public abstract class BaseEntity
     {
         [Key,Required]
-        public Guid Id { get; } = Guid.NewGuid();
+        public Guid Id { get; private set; } = Guid.NewGuid();
 
         public DateTime DateCreated { get; set; } = DateTime.UtcNow;
         public DateTime DateLastUpdated { get; set; } = DateTime.UtcNow;
