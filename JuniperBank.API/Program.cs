@@ -1,6 +1,7 @@
 
 using JuniperBank.API.Data;
 using JuniperBank.Core;
+using JuniperBank.Core.ApiServices;
 using JuniperBank.Core.Contracts;
 using JuniperBank.Core.Dtos;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -15,6 +16,7 @@ namespace JuniperBank.API
     {
         public static async Task Main(string[] args)
         {
+            Console.ForegroundColor = ConsoleColor.DarkGreen;
             var builder = WebApplication.CreateBuilder(args);
 
             //Register DbContext with SQL Server
@@ -62,6 +64,10 @@ namespace JuniperBank.API
             //Register api Services
             builder.Services.AddScoped<JwtService>();
             builder.Services.AddScoped<IBankDbContext, BankDbContext>();
+            builder.Services.AddScoped<IUserRoleService, UserRoleService>();
+            builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IBankCardService, BankCardService>();
+            builder.Services.AddScoped<ITransactionService, TransactionService>();
 
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
